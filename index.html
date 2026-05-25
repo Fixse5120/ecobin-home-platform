@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoBin Home Platform — gestione intelligente della raccolta differenziata domestica">
+  <title>EcoBin Home — Piattaforma Smart per la Raccolta Differenziata</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Montserrat:wght@500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand">
+        <img src="assets/logo.png" alt="EcoBin Home" class="brand-logo">
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#statistiche">Statistiche</a>
+        <a href="#guida">Guida</a>
+        <a href="#webservice">Web Service</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="section section-home">
+      <div class="hero-banner">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <h1>Un piccolo gesto, un <span class="text-accent">grande impatto.</span></h1>
+            <p class="hero-text">
+              EcoBin Home è la piattaforma intelligente per la gestione della raccolta
+              differenziata domestica.
+            </p>
+            <a href="#dashboard" class="btn btn-primary hero-cta">
+            <span>Scopri di più</span>
+            <span class="btn-arrow">→</span>
+            </a>
+          </div>
+          <div class="hero-visual">
+            <img src="assets/hero-bins.png" alt="Bidoni smart per la raccolta differenziata" class="hero-image">
+          </div>
+        </div>
+      </div>
+
+      <div class="container features-block">
+  <h2 class="section-title">Perché scegliere EcoBin Home?</h2>
+
+  <div class="features-grid">
+
+    <article class="feature-card">
+      <div class="feature-icon">
+        <img src="assets/Database-Intelligente.png" alt="Database Intelligente">
+      </div>
+      <h3>Database Intelligente</h3>
+      <p>Oltre 10.000 prodotti con istruzioni di smaltimento sempre aggiornate.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">
+        <img src="assets/Guida-allo-Smaltimento.png" alt="Guida allo Smaltimento">
+      </div>
+      <h3>Guida allo Smaltimento</h3>
+      <p>Trova subito il bidone giusto per ogni oggetto domestico.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">
+        <img src="assets/Monitoraggio-e-Statistiche.png" alt="Monitoraggio e Statistiche">
+      </div>
+      <h3>Monitoraggio e Statistiche</h3>
+      <p>Visualizza i tuoi conferimenti e l'impatto ambientale in tempo reale.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">
+        <img src="assets/Connesso-e-Smart.png" alt="Connesso e Smart">
+      </div>
+      <h3>Connesso e Smart</h3>
+      <p>Simulazione IoT: i bidoni comunicano con la piattaforma via web service.</p>
+    </article>
+
+  </div>
+</div>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section section-dashboard parallax-section">
+      <div class="container">
+        <header class="dashboard-header animate-on-scroll">
+          <h2 class="section-title">Dashboard</h2>
+          <p class="section-subtitle">Panoramica generale dei tuoi rifiuti e attività</p>
+        </header>
+
+        <div class="stats-row" id="dashboard-stats"></div>
+
+        <div class="dashboard-grid">
+          <article class="card card-chart card-donut animate-on-scroll" data-delay="4">
+            <h3>Conferimenti per categoria</h3>
+            <div class="donut-layout">
+              <div class="chart-wrap chart-wrap-donut">
+                <canvas id="chart-categorie" aria-label="Grafico conferimenti per categoria"></canvas>
+              </div>
+              <ul class="chart-legend" id="donut-legend" aria-label="Legenda categorie"></ul>
+            </div>
+          </article>
+          <article class="card card-list card-activity animate-on-scroll" data-delay="5">
+            <h3>Ultimi conferimenti</h3>
+            <ul class="activity-list" id="ultimi-conferimenti"></ul>
+          </article>
+        </div>
+
+        <article class="card card-chart card-full card-line animate-on-scroll" data-delay="6">
+          <h3>Andamento settimanale</h3>
+          <div class="chart-wrap chart-wrap-wide">
+            <canvas id="chart-settimanale" aria-label="Andamento conferimenti settimanale"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STATISTICHE -->
+<section id="statistiche" class="section section-statistiche">
+  <div class="stats-bg"></div>
+
+  <div class="container">
+    <header class="stats-page-header stats-animate">
+      <h2 class="section-title">Statistiche</h2>
+      <p class="section-subtitle">Analizza il tuo impatto ambientale</p>
+    </header>
+
+    <div class="stats-charts-row premium-stats-grid">
+      <article class="card card-chart stats-card stats-animate">
+        <h3>Rifiuti per materiale</h3>
+        <div class="chart-wrap stats-pie-layout">
+          <canvas id="chart-materiali" aria-label="Percentuali rifiuti per materiale"></canvas>
+        </div>
+      </article>
+
+      <article class="card card-chart stats-card stats-animate">
+        <h3>Confronto mensile (kg)</h3>
+        <div class="chart-wrap stats-bar-layout">
+          <canvas id="chart-mensile" aria-label="Confronto mensile in chilogrammi"></canvas>
+        </div>
+      </article>
+    </div>
+
+    <div class="metric-cards-row premium-kpi-row" id="metric-cards"></div>
+
+    <article class="card impact-card stats-animate">
+      <h3>Impatto ambientale</h3>
+      <p class="impact-intro">Continuando così, contribuirai a risparmiare:</p>
+      <div class="impact-grid premium-impact-grid" id="impact-grid"></div>
+    </article>
+  </div>
+</section>
+
+    <!-- GUIDA -->
+
+    <section id="guida" class="section section-guida">
+    <div class="container">
+      <header class="guida-header guida-animate">
+        <h2 class="section-title">Guida allo Smaltimento</h2>
+        <p class="section-subtitle">Cerca un prodotto e scopri dove smaltirlo correttamente</p>
+      </header>
+
+      <div class="guida-search guida-animate">
+        <label for="search-prodotto" class="visually-hidden">Cerca prodotto</label>
+        <span class="guida-search-icon">⌕</span>
+        <input type="search" id="search-prodotto" placeholder="Cerca un prodotto (es. bottiglia, cartone, lattina...)">
+        <button type="button" class="guida-search-btn" aria-label="Cerca">🔍</button>
+      </div>
+      <p class="guida-note guida-animate">
+        I colori dei bidoni possono variare in base al comune, ma EcoBin Home utilizza i colori standard italiani UNI per facilitare il riconoscimento.
+      </p>
+      <h3 class="guida-section-title guida-animate">Categorie principali</h3>
+      <div class="guida-category-grid guida-animate" id="category-pills"></div>
+
+      <h3 class="guida-section-title guida-animate">Prodotti più cercati</h3>
+
+      <div class="guida-content-grid">
+        <div class="guida-products-card guida-animate">
+          <ul class="product-list guida-product-list" id="product-list"></ul>
+          <p class="no-results hidden" id="no-results">Nessun prodotto trovato. Prova con un altro termine.</p>
+        </div>
+
+        <aside class="guida-scan-card guida-animate">
+          <h3>Non sai dove smaltirlo?</h3>
+          <p>Usa la nostra guida o scansiona il codice a barre del prodotto per ricevere indicazioni precise!</p>
+          <img src="assets/qr.png" alt="Codice QR per scansione prodotto" class="guida-qr">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-scan-demo">Simula scansione</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+    <!-- WEB SERVICE -->
+    <section id="webservice" class="section section-webservice">
+      <div class="container">
+        <header class="webservice-header webservice-animate">
+          <h2 class="section-title">API Integration</h2>
+          <p class="section-subtitle">Esempi di comunicazione con il nostro servizio dati</p>
+        </header>
+
+        <div class="webservice-grid">
+          <div class="webservice-left">
+            <article class="web-card webservice-animate">
+              <h3>Richiesta API (Esempio)</h3>
+
+              <div class="web-endpoint-box">
+                <code>GET /api/rifiuti</code>
+              </div>
+
+              <button type="button" class="btn btn-primary webservice-btn" id="btn-api-send">
+                Invia richiesta
+              </button>
+            </article>
+
+            <article class="web-card webservice-animate">
+              <h3>Informazioni</h3>
+
+              <p>
+                Il nostro Web Service fornisce dati in tempo reale su rifiuti,
+                categorie e regole di smaltimento.
+              </p>
+
+              <ul class="web-check-list">
+                <li>Formato: JSON</li>
+                <li>Accesso pubblico (demo)</li>
+                <li>Dati sempre aggiornati</li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="web-card web-response-card webservice-animate">
+            <h3>Risposta del server</h3>
+
+            <pre class="web-code-block"><code id="api-response">// Clicca "Invia richiesta" per vedere la risposta JSON</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section id="contatti" class="section section-contatti">
+      <div class="container">
+        <header class="contatti-header contatti-animate">
+          <h2 class="section-title">Contattaci</h2>
+          <p class="section-subtitle">Siamo qui per aiutarti!</p>
+        </header>
+
+        <div class="contatti-grid">
+          <aside class="contatti-info-card contatti-animate">
+            <div class="contatti-info-item">
+              <img src="assets/Email.png" alt="Email" class="contatti-icon">
+              <div>
+                <h3>Email</h3>
+                <a href="mailto:info@ecobinhome.it">info@ecobinhome.it</a>
+              </div>
+            </div>
+
+            <div class="contatti-info-item">
+              <img src="assets/Telefono.png" alt="Telefono" class="contatti-icon">
+              <div>
+                <h3>Telefono</h3>
+                <p>+39 123 456 7890</p>
+              </div>
+            </div>
+
+            <div class="contatti-info-item">
+              <img src="assets/Indirizzo.png" alt="Indirizzo" class="contatti-icon">
+              <div>
+                <h3>Indirizzo</h3>
+                <p>Lodi (LO)</p>
+              </div>
+            </div>
+
+            <div class="contatti-social">
+              <h3>Follow us</h3>
+              <div class="contatti-social-links">
+              <a href="#" aria-label="Facebook">
+                <img src="assets/Facebook.png" alt="Facebook">
+              </a>
+
+              <a href="#" aria-label="Instagram">
+                <img src="assets/Instagram.png" alt="Instagram">
+              </a>
+
+              <a href="#" aria-label="Twitter">
+                <img src="assets/Twitter.png" alt="Twitter">
+              </a>
+
+              <a href="#" aria-label="LinkedIn">
+                <img src="assets/LinkedIn.png" alt="LinkedIn">
+              </a>
+            </div>
+            </div>
+          </aside>
+
+          <article class="contatti-form-card contatti-animate">
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nome">Nome</label>
+                  <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="oggetto">Oggetto</label>
+                <input type="text" id="oggetto" name="oggetto" required>
+              </div>
+
+              <div class="form-group">
+                <label for="messaggio">Messaggio</label>
+                <textarea id="messaggio" name="messaggio" rows="6" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block contatti-submit">
+                Invia messaggio
+              </button>
+
+              <p class="form-feedback hidden" id="form-feedback" role="status"></p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="EcoBin Home" class="footer-logo">
+        <p>Un piccolo gesto, un grande impatto.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Piattaforma</h4>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#statistiche">Statistiche</a>
+        <a href="#guida">Guida</a>
+        <a href="#webservice">Web Service</a>
+      </div>
+      <div class="footer-links">
+        <h4>Azienda</h4>
+        <a href="#contatti">Contatti</a>
+        <a href="#home">Chi siamo</a>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Termini</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 EcoBin Home Platform — Progetto scolastico dimostrativo.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
